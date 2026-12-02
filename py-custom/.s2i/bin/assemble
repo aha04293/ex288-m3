@@ -1,0 +1,9 @@
+#!/bin/bash
+set -e
+
+# 元のassembleの実行
+/usr/libexec/s2i/assemble
+
+python test_app.py
+
+echo "built by custom assemble" > /opt/app-root/src/build-info.txt
